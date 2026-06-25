@@ -1,0 +1,256 @@
+/* ---------- color & font variables ---------- */
+:root {
+  --bg: #15171a;
+  --panel: #1d2024;
+  --panel-soft: #23262b;
+  --line: #34383e;
+  --text: #eef0f2;
+  --text-dim: #8b9097;
+  --accent: #a6ff3e;
+  --accent-dim: #5e8a26;
+  --danger: #ff5c5c;
+  --danger-dim: #7a2f2f;
+}
+
+/* ---------- page setup ---------- */
+body {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(166, 255, 62, 0.06), transparent 55%);
+  display: flex;
+  justify-content: center;
+  padding: 50px 16px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+}
+
+.container {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  padding: 26px 26px 30px;
+  border-radius: 16px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- heading row ---------- */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+/* small pulsing dot, like a "device is on" light */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: flex;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: var(--panel-soft);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn.active {
+  background-color: var(--accent);
+  color: #11150a;
+}
+
+/* hides a section or button when not needed */
+.hidden {
+  display: none;
+}
+
+/* ---------- viewfinder frame around the camera ---------- */
+.viewfinder {
+  position: relative;
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0d0e10;
+  border: 1px solid var(--line);
+}
+
+#reader {
+  width: 100%;
+}
+
+/* the four corner brackets that make it look like a scanner viewfinder */
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.corner-tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.corner-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+.corner-br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+/* ---------- buttons (shared) ---------- */
+#startScanBtn, #stopScanBtn, #generateBtn, #downloadBtn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+#startScanBtn:active, #stopScanBtn:active, #generateBtn:active, #downloadBtn:active {
+  transform: scale(0.97);
+}
+
+#startScanBtn {
+  background-color: var(--accent);
+  color: #11150a;
+  box-shadow: 0 0 18px rgba(166, 255, 62, 0.25);
+}
+
+#startScanBtn:hover {
+  box-shadow: 0 0 24px rgba(166, 255, 62, 0.4);
+}
+
+#stopScanBtn {
+  background-color: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger-dim);
+}
+
+#stopScanBtn:hover {
+  background-color: rgba(255, 92, 92, 0.08);
+}
+
+/* box that shows the scanned text */
+.result-box {
+  background-color: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  text-align: left;
+  word-break: break-word;
+}
+
+.result-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  margin: 0 0 6px;
+}
+
+#scanResultText {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0;
+}
+
+/* ---------- create section ---------- */
+#qrTextInput {
+  width: 100%;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  background-color: var(--panel-soft);
+  border-radius: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#qrTextInput::placeholder {
+  color: var(--text-dim);
+}
+
+#qrTextInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(166, 255, 62, 0.15);
+}
+
+#generateBtn {
+  background-color: var(--accent);
+  color: #11150a;
+  box-shadow: 0 0 18px rgba(166, 255, 62, 0.25);
+}
+
+#generateBtn:hover {
+  box-shadow: 0 0 24px rgba(166, 255, 62, 0.4);
+}
+
+#downloadBtn {
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+#downloadBtn:hover {
+  background-color: var(--panel-soft);
+  border-color: var(--accent-dim);
+}
+
+/* box that holds the generated qr code image */
+#qrcodeBox {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0;
+  padding: 14px;
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+/* keeps the qr code itself from looking squished */
+#qrcodeBox img, #qrcodeBox canvas {
+  display: block;
+}

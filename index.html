@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Scanner & Generator</title>
+
+  <!-- google fonts: one for headings, one for the scanned-text output -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- linking the css file -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- this library reads qr codes using the camera -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+
+  <!-- this library creates new qr codes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-row">
+      <h1>QR Code Tool</h1>
+      <span class="status-dot"></span>
+    </div>
+
+    <!-- tabs to switch between scanning and creating -->
+    <div class="tabs">
+      <button id="scanTabBtn" class="tab-btn active">Scan QR</button>
+      <button id="createTabBtn" class="tab-btn">Create QR</button>
+    </div>
+
+    <!-- ---------- SCAN SECTION ---------- -->
+    <div id="scanSection" class="section">
+
+      <!-- the camera feed sits inside this viewfinder-style frame -->
+      <div class="viewfinder">
+        <div id="reader"></div>
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
+      </div>
+
+      <button id="startScanBtn">Start Camera</button>
+      <button id="stopScanBtn" class="hidden">Stop Camera</button>
+
+      <!-- result of the scan shows up here -->
+      <div id="scanResultBox" class="result-box hidden">
+        <p class="result-label">Scanned result:</p>
+        <p id="scanResultText"></p>
+      </div>
+    </div>
+
+    <!-- ---------- CREATE SECTION ---------- -->
+    <div id="createSection" class="section hidden">
+
+      <input type="text" id="qrTextInput" placeholder="Type text or a link...">
+      <button id="generateBtn">Generate QR Code</button>
+
+      <!-- the new qr code image will appear inside this box -->
+      <div id="qrcodeBox"></div>
+
+      <button id="downloadBtn" class="hidden">Download QR Code</button>
+    </div>
+
+  </div>
+
+  <!-- linking the javascript file -->
+  <script src="script.js"></script>
+</body>
+</html>
